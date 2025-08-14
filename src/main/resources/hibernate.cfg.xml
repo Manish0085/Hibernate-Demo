@@ -1,0 +1,33 @@
+<hibernate-configuration xmlns="http://www.hibernate.org/xsd/orm/cfg">
+    <session-factory>
+
+        <!-- 1. JDBC driver class for MySQL -->
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <!-- 2. JDBC URL: protocol://host:port/databaseName
+             This connects to MySQL on localhost (port 3306) and uses the 'hibernate' DB -->
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/hibernate
+        </property>
+
+        <!-- 3. Database username -->
+        <property name="hibernate.connection.username">root</property>
+
+        <!-- 4. Database password -->
+        <property name="hibernate.connection.password">Manish@13</property>
+
+        <!-- 5. hbm2ddl.auto: controls schema generation
+             create  → Drops and creates tables each time (useful for testing)
+             update  → Updates existing schema without dropping data
+             validate → Validates schema, throws error if mismatched
+             none    → Does nothing
+        -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- 6. show_sql: prints all generated SQL queries to console (for debugging) -->
+        <property name="hibernate.show_sql">true</property>
+
+    </session-factory>
+</hibernate-configuration>
